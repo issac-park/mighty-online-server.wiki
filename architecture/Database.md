@@ -7,8 +7,8 @@ DB 생성
 > create database -n mighty_online_db;
 
 User 생성 및 권한 추가
-> create user 'mighty'@'localhost'
-> grant all privileges on mighty_online_db.* to mighty@'localhost';
+> create user 'mighty'@'localhost' identified by 'mightypw';   
+> grant all privileges on mighty_online_db.* to mighty@'localhost';  
 
 ### dev
 
