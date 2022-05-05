@@ -1,7 +1,7 @@
 # 목차
-- 1장. 코틀린이란 무엇이며, 왜 필요한가?
+- [1장. 코틀린이란 무엇이며, 왜 필요한가?](https://github.com/pullup-dip-burpee/mighty-online-server/wiki/Kotlin-In-Action#1%EC%9E%A5-%EC%BD%94%ED%8B%80%EB%A6%B0%EC%9D%B4%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%B4%EB%A9%B0-%EC%99%9C-%ED%95%84%EC%9A%94%ED%95%9C%EA%B0%80)
 - 2장. 
-- 3장. 함수 정의와 호출
+- [3장. 함수 정의와 호출]()
 
 # 1장 코틀린이란 무엇이며, 왜 필요한가?
 
