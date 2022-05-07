@@ -56,7 +56,14 @@
 - 코틀린 컴파일러로 컴파일한 코드는 코틀린 런타임 라이브러리에 의존한다.
 - IntelliJ, AndroidStudio 등 툴
 
-# 2장
+# 2장 코틀린의 기초
+
+## 2.1 함수와 변수
+```kotlin
+fun main(args: Array<String>) {
+\tprintln("Hello, world!")
+}
+```
 
 
 # 3장 함수 정의와 호출
