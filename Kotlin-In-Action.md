@@ -61,7 +61,7 @@
 ## 2.1 함수와 변수
 ```kotlin
 fun main(args: Array<String>) {
-\tprintln("Hello, world!")
+> println("Hello, world!")
 }
 ```
 
