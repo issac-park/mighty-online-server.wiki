@@ -1,6 +1,6 @@
 # 목차
 - [1장 코틀린이란 무엇이며, 왜 필요한가?](https://github.com/pullup-dip-burpee/mighty-online-server/wiki/Kotlin-In-Action#1%EC%9E%A5-%EC%BD%94%ED%8B%80%EB%A6%B0%EC%9D%B4%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%B4%EB%A9%B0-%EC%99%9C-%ED%95%84%EC%9A%94%ED%95%9C%EA%B0%80)
-- 2장 
+- [2장 코틀린 기초](https://github.com/pullup-dip-burpee/mighty-online-server/wiki/Kotlin-In-Action#2장-코틀린-기초)
 - [3장 함수 정의와 호출](https://github.com/pullup-dip-burpee/mighty-online-server/wiki/Kotlin-In-Action#3장-함수-정의와-호출)
 
 # 1장 코틀린이란 무엇이며, 왜 필요한가?
@@ -59,6 +59,9 @@
 # 2장 코틀린의 기초
 
 ## 2.1 함수와 변수
+
+### Hello, world!
+
 ```kotlin
 fun main(args: Array<String>) {
     println("Hello, world!")
@@ -66,8 +69,268 @@ fun main(args: Array<String>) {
 ```
 
 - fun 키워드로 함수 호출
-- 패러미터는 `이름: 타입` 의 형식을 취한다
+- 패러미터는 `이름: 타입` 의 형식을 취함
+- 자바와 다르게 모든 함수가 클래스 내에 있어야 할 필요는 없다
+- 배열을 클래스처럼 생각한다 `Array<String>`
+- ;이 필요없다 개꿀
 
+### 함수
+
+```kotlin
+fun max(a: Int, b: Int): Int = if (a > b) a else b
+fun max_simple(a: Int, b: Int) = if (a > b) a else b
+```
+
+- 리턴 타입은 패러미터 괄호 뒤에 적으면 된다
+- 중괄호 대신 expression 하나로 된 함수는 `=` 한 줄로 표현할 수 있다.
+- 아래처럼 리턴 타입을 생략하고 써도 알아서 type inference가 된다! 
+
+### 변수
+
+```kotlin
+val answer: Int = 42
+val question = "Answer to the Ultimate Question of Life, the Universe, and Everything" // String
+var yearsToCompute = 7.5e6 // Double
+```
+
+- val은 변경 불가능(Immutable)한 reference, 한 번 초기화하면 다시 assign할 수 없지만 아래처럼 초기화를 미루는 것은 가능하다.
+```kotlin
+val answer: Int
+answer = 42
+```
+- reference는 변경 불가능하지만, 참조가 pointing하는 object 내부의 값은 바뀔 수도 있다.
+```kotlin
+val intList = arrayListOf(3)
+intList.add(5) // 문제없이 실행
+```
+
+- var는 변경 가능한 reference, 다른 언어의 일반 변수와 같다. 함수처럼 타입 추론 기능이 있다
+- 처음에 val로 선언하고 나중에 바꿀 일이 있을 때 var로 바꾸는 practice를 추천한다
+
+### 문자열 템플릿
+
+```kotlin
+fun main(args: Array<String>) {
+    val name = if (args.size > 0) args[0] else "World"
+    println("Hello, $name!")
+}
+```
+- 문자열 템플릿을 통해서 깔끔하게 문자열 내부에 원하는 포맷을 집어넣을 수 있다
+- `$변수명` 형식으로 적으면 끝! ($를 직접 적으려면 `\$` 로 적어야 한다)
+- 더 복잡한 형태로 적으려면 중괄호를 이용하면 된다 (예: `${args[0]}`)
+- 한국어 string을 쓸 때는 일반 변수명도 중괄호로 감싸야 오류가 안 생긴다...
+
+## 2.2 클래스와 프로퍼티
+
+- 자바 클래스와의 비교
+
+- 자바
+```java
+public class Person {
+    private final String name;
+    public Person (String name) {
+        this.name = name;
+    }
+    public String getName() {
+        return name;
+    }
+}
+```
+
+- 코틀린
+```kotlin
+class Person (var name: String) // 한줄잼
+val p = Person("Hyeonseok")
+p.name = "Hyeonseok Choi"
+```
+- getter와 setter가 따로 필요없이 바로 프로퍼티에 접근한다.
+- 프로퍼티가 val이면 java에 private final에 대응
+
+- custom getter로 property를 만드는 법
+```kotlin
+class Rectangle (val height: Int, val width: Int) {
+    val isSquare: Boolean // 값을 저장하지 않고 getter만 존재 
+    get() {
+        return height == width
+    }
+}
+```
+
+### 디렉토리와 패키지
+
+```kotlin
+package geometry.shapes // 패키지 이름을 선언
+import java.util.Random
+
+class Rectangle (val height: Int, val width: Int) {
+    val isSquare: Boolean // 값을 저장하지 않고 getter만 존재 
+    get() {
+        return height == width
+    }
+}
+
+fun createRandomRectangle() : Rectangle {
+    val random = Random()
+     return Rectangle(random.nextInt(), random.nextInt())
+}
+```
+
+이렇게 선언한 패키지를 외부에서 쓰고 싶다면, 
+
+```kotlin
+package geometry.example
+import geometry.shapes.createRandomRectangle // 요렇게 부르면 된다!
+fun main(args: Array<String>) {
+    println(createRandomRectangle().isSquare)
+}
+```
+
+## 2.3 선택 표현과 처리: enum과 when
+
+### enum class 정의
+
+```kotlin
+enum class Color {
+    RED, ORANGE, YELLOW, GREEN, BLUE, INDIGO, VIOLET
+}
+```
+기본적으로 '클래스'이기 때문에 property와 method를 정의할 수 있다!
+
+```kotlin
+enum class Color (
+    val r: Int, val g: Int, val b: Int
+) {
+    RED(255, 0, 0), ORANGE(155, 165, 0),
+    ..., VIOLET(238, 130, 238); // semicolon을 사용하는 점에 주목!
+
+    fun rgb() = (r * 256 + g) * 256 + b // example: Color.blue.rgb() = 255
+}
+```
+- enum constant들과 method 사이를 세미콜론으로 구분해주어야 한다!
+
+### when으로 enum maching하기
+
+```kotlin
+fun getWarmth(color: Color) = when(color) {
+    Color.RED, Color.ORANGE, Color.YELLOW -> "warm"
+    Color.GREEN -> "neutral"
+    Color.BLUE, Color.INDIGO, Color.VIOLET -> "cool"
+}
+```
+외부에서는 import Color를 통해 `Color.RED` 대신 `RED`를 써도 된다!
+
+### 스마트 캐스트
+- if나 when 안에서 자동으로 cond에 따른 타입 캐스팅이 일어난다
+
+```kotlin
+interface Expr
+class Num(val value: Int): Expr
+class Sum(val left: Expr, val right: Expr): Expr
+
+fun eval(e: Expr): Int = when (e) {
+    is Num -> e.value // e as Num같은 중복 정의가 필요 없다
+    is Sum -> eval(e.left) + eval(e.right) // 여기도 자동으로 e 가 Sum으로 캐스팅된 것을 확인할 수 있다.
+    else -> throw IllegalArgumentException("UnkwownExpression")
+}
+```
+
+- 분기에 따른 결과가 하나 이상의 expression을 필요로 한다면 중괄호로 묶으면 된다.
+
+```kotlin
+fun evalWithLog(e: Expr): Int = when (e) {
+    is Num -> {
+        println("num: ${e.value}")
+        e.value
+    }
+    is Sum -> {
+         val left = evalWithLog(e.left)
+         val right = evalWithLog(e.right)
+         println("sum: $left + $right")
+         left + right
+    }
+    else -> throw IllegalArgumentException("UnkwownExpression")
+}
+```
+## 2.4 iteration through whlie and for loop
+
+- 범위 `1..10`은 1~10을 나타낸다
+- 이를 `in` 키워드를 이용해 루프에 적용할 수 있다
+
+```kotlin
+fun fizzBuzz(i: Int) = when {
+    i % 15 == 0 -> "FizzBuzz"
+    i % 3 == 0 -> "Fizz"
+    i % 5 == 0 -> "Buzz"
+    else -> "$i"
+}
+
+for (i in 1..100) {
+    println(fizzBuzz(i))
+}
+// 1 2 Fizz 4 Buzz Fizz 7 ...
+
+for (i in 1 until 100) {
+    println(fizzBuzz(i))
+}
+// same with above except 100 is excluded
+
+for (i in 100 downTo 1 step 2) {
+    println(fizzBuzz(i))
+} 
+// Buzz 98 Fizz 94 92 FizzBuzz ... 
+```
+
+- `..`, `until`, `downTo`, `step`을 잘 활용해서 깔쌈한 루프를 만들자!
+
+### `in`키워드의 또 다른 사용법: 범위, 컬렉션의 원소 검사
+
+```kotlin
+fun isLetter(c: Char) = c in 'a'..'z' || c in 'A'..'Z'
+fun isNotDigit(c: Char) = c !in '0'..'9' // !in 이라서 반대이다
+```
+- when문에서도 적용 가능하다
+```kotlin
+fun recognize(c: Char) = when (c) {
+    in '0'..'9' -> println("This is digit")
+    in 'a'..'z', c in 'A'..'Z' -> println("This is letter")
+    else -> "idk"
+}
+```
+## 2.5 예외 처리
+
+- throw가 자바와 다르게 expression이므로 값으로 보낼 수가 있다.
+
+
+
+### try, catch, finally
+- 자바 스타일로 만든
+```kotlin
+fun readNumber(reader: BufferedReader): Int? { // BufferedReader는 자바에서 가져온 것이고, Int? 는 nullable이다.
+    try {
+        val line = reader.readLine()
+        return Integer.parseInt(line)
+    }
+    catch (e: NumberFormatException) {
+        return null
+    }
+    finally {
+        reader.close()
+    }
+}
+```
+- 자바는 checked exception에 대해 무조건 catch를 하거나 throws를 해야 하지만, 코틀린은 그럴 필요가 없다!
+```kotlin
+fun readNumber(reader: BufferedReader) {
+    val number = try {
+        Integer.parseInt(reader.readLine())
+    }
+    catch (e: NumberFormatException) {
+       null
+    }
+    println(number)
+}
+```
+- 여기도 마지막 expression을 return value로 삼는다!
 
 # 3장 함수 정의와 호출
 ## 3.1 코틀린에서 컬렉션 만들기
