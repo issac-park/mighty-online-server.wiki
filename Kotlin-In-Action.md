@@ -61,9 +61,12 @@
 ## 2.1 함수와 변수
 ```kotlin
 fun main(args: Array<String>) {
-> println("Hello, world!")
+    println("Hello, world!")
 }
 ```
+
+- fun 키워드로 함수 호출
+- 패러미터는 `이름: 타입` 의 형식을 취한다
 
 
 # 3장 함수 정의와 호출
