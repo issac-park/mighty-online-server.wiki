@@ -4,7 +4,7 @@
 ## MySQL
 ### localhost
 DB 생성
-> create database -n mighty_online_db;
+> create database mighty_online_db;
 
 User 생성 및 권한 추가
 > create user 'mighty'@'localhost' identified by 'mightypw';   
