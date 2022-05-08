@@ -570,11 +570,49 @@ val String.lastChar: Char
 
 ## 3.4 컬렉션 처리: 가변 길이 인자, 중위 함수 호출, 라이브러리 지원
 
+- vararg 키워드
+- 중위(infix) 함수 호출 구문
+- 구조 분해 선언(destructuring declaration)
+
 ### 3.4.1 자바 컬렉션 API 확장
+
+- last, max 등은 자바 컬렉션의 확장 함수 사용
 
 ### 3.4.2 가변 인자 함수: 인자의 개수가 달라질 수 있는 함수 정의
 
+- `vararg` 키워드 사용한 함수 정의
+
 ### 3.4.3 값의 쌍 다루기: 중위 호출과 구조 분해 선언
+
+- `mapOf`
+
+```kotlin
+val map = mapOf(1 to "one", 7 to "seven", 53 to "fifty-three")
+```
+
+- 중위 호출 예시: `to` 라는 일반 메소드(코틀린 키워드가 아님)
+    - 인자가 하나뿐인 일반 메소드나 확장 함수에 중위 호출을 사용할 수 있음
+    - to 함수는 Pair 인스턴스 반환
+    
+    ```kotlin
+    1.to("one")
+    1 to "one"
+    // 간략화한 to 정의: infix fun Any.to(other: Any) = Pair(this, other)
+    // 실제로는 제네릭 함수임
+    ```
+    
+- destructing declaraion(구조 분해 선언)
+    
+    ```kotlin
+    val (number, name) = 1 to "one"
+    ```
+    
+
+## 3.5 문자열과 정규식 다루기
+
+### 3.5.1 문자열 나누기
+
+### 3.5.2 정규식과 3중 따옴표로 묶은 문자열
 
 # 4장
 
